@@ -98,8 +98,8 @@ export function TermsPage() {
           title: 'Los espacios publicitarios',
           body: (
             <p className="m-0">
-              Los avisos que aparecen en estas planas van siempre rotulados como tales y nunca
-              se componen con la tipografía ni el formato de una nota. Contratar un espacio no
+              Los avisos que aparecen en estas planas llevan la marca de quien los contrata y
+              nunca se componen con la tipografía ni el formato de una nota. Contratar un espacio no
               da derecho a decidir qué se publica ni en qué orden: la edición se compone antes
               de que entre el aviso.
             </p>

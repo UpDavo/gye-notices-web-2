@@ -80,15 +80,20 @@ export function SectionPage() {
 
           <Aviso espacio="edicion-faldon" className="mb-10" />
 
-          <ArticleFeed
-            data={data}
-            loading={loading}
-            error={error}
-            onRetry={reload}
-            onPageChange={setPage}
-            emptyTitle={`Nada en ${name} por ahora`}
-            emptyMessage="Cuando los medios publiquen algo de esta sección, entrará en la edición."
-          />
+          <div className="xl:flex xl:gap-8">
+            <div className="min-w-0 xl:flex-1">
+              <ArticleFeed
+                data={data}
+                loading={loading}
+                error={error}
+                onRetry={reload}
+                onPageChange={setPage}
+                emptyTitle={`Nada en ${name} por ahora`}
+                emptyMessage="Cuando los medios publiquen algo de esta sección, entrará en la edición."
+              />
+            </div>
+            <Aviso espacio="edicion-vertical" className="hidden xl:block shrink-0 self-start sticky top-8" />
+          </div>
         </div>
       </main>
 

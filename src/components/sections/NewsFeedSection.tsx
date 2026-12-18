@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useArticles, useCategories } from '../../hooks/useNews';
+import { Aviso } from '../avisos/Aviso';
 import { ArticleCard } from '../news/ArticleCard';
 import { EmptyState, ErrorState, GridSkeleton } from '../news/States';
 
@@ -83,26 +84,31 @@ export function NewsFeedSection() {
           ))}
         </div>
 
-        {error && <ErrorState message={error} onRetry={reload} />}
+        <div className="xl:flex xl:gap-8">
+          <div className="min-w-0 xl:flex-1">
+            {error && <ErrorState message={error} onRetry={reload} />}
 
-        {!error && loading && <GridSkeleton count={PAGE_SIZE} />}
+            {!error && loading && <GridSkeleton count={PAGE_SIZE} />}
 
-        {!error && !loading && articles.length === 0 && (
-          <EmptyState message="Cuando los medios publiquen algo de esta sección, entrará en la edición." />
-        )}
+            {!error && !loading && articles.length === 0 && (
+              <EmptyState message="Cuando los medios publiquen algo de esta sección, entrará en la edición." />
+            )}
 
-        {!error && !loading && articles.length > 0 && (
-          <div className="col-rules grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-y-10 md:gap-x-0">
-            {articles.map((article) => (
-              <div
-                key={article.slug}
-                className="md:px-5 lg:[&:nth-child(4n+1)]:pl-0 lg:[&:nth-child(4n)]:pr-0"
-              >
-                <ArticleCard article={article} />
+            {!error && !loading && articles.length > 0 && (
+              <div className="col-rules grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-y-10 md:gap-x-0">
+                {articles.map((article) => (
+                  <div
+                    key={article.slug}
+                    className="md:px-5 lg:[&:nth-child(4n+1)]:pl-0 lg:[&:nth-child(4n)]:pr-0"
+                  >
+                    <ArticleCard article={article} />
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
-        )}
+          <Aviso espacio="portada-vertical" className="hidden xl:block shrink-0 self-start sticky top-8" />
+        </div>
       </div>
     </section>
   );

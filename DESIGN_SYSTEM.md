@@ -291,30 +291,24 @@ marca sigue siendo `[0.21, 0.65, 0.36, 1]`. Pero aquí **casi nada se mueve**:
 
 ## 11. Avisos
 
-Un diario no vende «banners»: vende **módulos** de una plana y los mide en
-columnas y centímetros. Ese es el vocabulario de `src/data/avisos.ts`, y no es
-coquetería —es lo que hace que el hueco libre se lea como el recuadro de
-«CONTRATE ESTE ESPACIO» de un impreso y no como un hueco de red publicitaria.
-Lo pinta `Aviso` / `BandaAviso` / `Clasificados`
-(`src/components/avisos/Aviso.tsx`).
+Las piezas en pauta viven en `AVISOS` (`src/data/avisos.ts`) y las pinta
+`Aviso` / `BandaAviso` (`src/components/avisos/Aviso.tsx`), sin rótulo
+visible: ya traen la marca del anunciante. Un hueco sin pieza no pinta nada: no hay
+recuadros de «contrate este espacio» ni clasificados.
 
-`ESPACIOS` son los huecos —existen siempre, contratados o no, con la misma
-medida— y `AVISOS` las piezas contratadas.
+| Hueco | Pieza | Dónde |
+|---|---|---|
+| `portada-faldon` | 728×90 | Portada, bajo el cintillo |
+| `portada-modulo` | 300×250 | Al pie de la columna de breves |
+| `portada-vertical` | 120×600 o 160×600 | Portada, junto a «Al día» (solo pantallas anchas) |
+| `edicion-faldon` | 728×90 | `/noticias` y cada sección |
+| `edicion-vertical` | 120×600 o 160×600 | `/noticias` y secciones, junto a la rejilla (solo pantallas anchas) |
+| `nota-columna` | 300×250 o 300×600 | Columna lateral de la nota |
+| `nota-faldon` | 728×90 | Cierre de la nota |
 
-| Hueco | Módulo | Medida | Dónde |
-|---|---|---|---|
-| `portada-faldon` | Faldón | 8 col × 5 cm | Portada, bajo el cintillo |
-| `portada-modulo` | Módulo | 2 col × 8 cm | Al pie de la columna de breves |
-| `edicion-faldon` | Faldón | 8 col × 5 cm | `/noticias` y cada sección |
-| `nota-columna` | Columna | 1 col × 20 cm | Columna lateral de la nota |
-| `nota-faldon` | Faldón | 8 col × 5 cm | Cierre de la nota |
-| `clasificados` | Clasificado | 2 col × 3 cm | Banda de tres, al final de portada |
-
-**Forma del recuadro libre:** filete, rótulo en versalitas sobre línea, la
-trama diagonal a 45° con la que se rellena un hueco sin material, titular en
-serif, botón rectangular «Contrate este espacio» y, en pequeño, la medida de
-imprenta más el archivo que hay que entregar. Sin sombra, sin radio, sin
-entrada animada: aquí nada de eso existe.
+**La pieza no se toca.** `src/data/pieces.ts` declara cada archivo entregado
+con su medida y `PieceView` lo pinta entero: el hueco se adapta a la pieza.
+`pieza_movil` la cambia en móvil, o la oculta con `null`.
 
 La pieza contratada **no** lleva la grisalla de las fotos de las notas: eso es
 tratamiento editorial y un aviso va como lo entregó quien lo paga.

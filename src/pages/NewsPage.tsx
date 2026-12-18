@@ -120,19 +120,24 @@ export function NewsPage() {
 
           <Aviso espacio="edicion-faldon" className="mb-10" />
 
-          <ArticleFeed
-            data={data}
-            loading={loading}
-            error={error}
-            onRetry={reload}
-            onPageChange={setPage}
-            emptyTitle={query ? 'Sin resultados' : undefined}
-            emptyMessage={
-              query
-                ? `No encontramos notas que mencionen “${query}”. Prueba con otra palabra.`
-                : undefined
-            }
-          />
+          <div className="xl:flex xl:gap-8">
+            <div className="min-w-0 xl:flex-1">
+              <ArticleFeed
+                data={data}
+                loading={loading}
+                error={error}
+                onRetry={reload}
+                onPageChange={setPage}
+                emptyTitle={query ? 'Sin resultados' : undefined}
+                emptyMessage={
+                  query
+                    ? `No encontramos notas que mencionen “${query}”. Prueba con otra palabra.`
+                    : undefined
+                }
+              />
+            </div>
+            <Aviso espacio="edicion-vertical" className="hidden xl:block shrink-0 self-start sticky top-8" />
+          </div>
         </div>
       </main>
 
