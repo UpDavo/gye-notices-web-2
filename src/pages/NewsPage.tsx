@@ -75,7 +75,9 @@ export function NewsPage() {
             <p className="text-muted-foreground m-0">
               {typeof data?.count === 'number'
                 ? `${data.count} ${data.count === 1 ? 'nota' : 'notas'}`
-                : 'Cargando…'}
+                : error
+                  ? 'No disponible'
+                  : 'Cargando…'}
             </p>
           </header>
 
@@ -89,6 +91,7 @@ export function NewsPage() {
                 id="page-search"
                 name="q"
                 type="search"
+                maxLength={100}
                 defaultValue={query}
                 key={query}
                 placeholder="Buscar en la edición"
