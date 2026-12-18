@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Article } from '../../lib/api';
+import { fallbackCover } from '../../lib/articles';
 import { timeAgo } from '../../lib/format';
 import { SourceCredit } from './SourceCredit';
 
@@ -42,16 +43,12 @@ function Byline({ article }: { article: Article }) {
   );
 }
 
-/* La foto, o nada.
+/* La foto, o la ilustración de la casa.
 
-   Un medio puede no traer foto —los feeds de WordPress casi nunca la traen— y
-   las fotos de terceros fallan por motivos que este sitio no controla. La nota
-   se pinta entonces sin ella: titular, entradilla y firma, que es como un
-   diario compone una nota breve. No lleva relleno.
-
-   Antes había una trama de líneas diagonales imitando el gris de imprenta.
-   Ocupaba el sitio de una foto sin serlo, y en una página que ya se ordena con
-   reglas y columnas, esa mancha competía con el material de verdad. */
+   Un medio puede no traer imagen y una foto de terceros puede fallar por
+   motivos que este sitio no controla. En los dos casos la tarjeta lleva una
+   ilustración propia, para que la rejilla no quede con huecos. Solo en las
+   tarjetas: dentro de la nota, si no hay foto, no se pone nada. */
 function Cover({
   article,
   className,
@@ -64,16 +61,16 @@ function Cover({
 }) {
   const [failed, setFailed] = useState(false);
 
-  if (!article.image_url || failed) return null;
+  const generic = !article.image_url || failed;
 
   return (
     <div className={`overflow-hidden ${className}`}>
       <img
-          src={article.image_url}
+          src={generic ? fallbackCover(article.slug) : article.image_url}
           alt=""
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={generic ? undefined : () => setFailed(true)}
           /* Las fotos van casi en escala de grises y recuperan color al pasar
              el puntero. Es el truco que unifica material de ocho medios
              distintos en una sola página: sin él, ocho tratamientos de color
@@ -81,8 +78,14 @@ function Cover({
 
              Va como `filter` explícito y no con `grayscale-[0.75]`: con el
              valor arbitrario, Tailwind v4 define la variable pero no llega a
-             emitir la propiedad `filter`, y el efecto no se aplica. */
-          className="h-full w-full object-cover [filter:grayscale(0.8)_contrast(1.06)] group-hover:[filter:none] transition-[filter] duration-500"
+             emitir la propiedad `filter`, y el efecto no se aplica.
+
+             La ilustración va sin filtro: ya está en la tinta de la casa. */
+          className={`h-full w-full object-cover ${
+            generic
+              ? ''
+              : '[filter:grayscale(0.8)_contrast(1.06)] group-hover:[filter:none] transition-[filter] duration-500'
+          }`}
       />
     </div>
   );
