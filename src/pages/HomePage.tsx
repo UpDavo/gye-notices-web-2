@@ -8,9 +8,9 @@ import { BandaAviso } from '../components/avisos/Aviso';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { SITE_URL } from '../lib/api';
 
-const TITLE = 'El Guayasense | El diario de Guayaquil';
+const TITLE = 'El Guayasense | El diario del Guayas';
 const DESCRIPTION =
-  'Las noticias de Guayaquil de los principales medios de la ciudad, reunidas en una sola edición. Titulares, extracto y enlace directo al medio que las publicó.';
+  'Las noticias de Guayaquil y de todo el Guayas, de los principales medios locales, reunidas en una sola edición. Titulares, extracto y enlace directo al medio que las publicó.';
 
 /* La portada arranca en la nota principal, sin hero.
 

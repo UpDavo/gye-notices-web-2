@@ -51,7 +51,7 @@ export function NewsPage() {
   usePageSeo({
     title,
     description: query
-      ? `Resultados de "${query}" en las noticias de Guayaquil.`
+      ? `Resultados de "${query}" en las noticias del Guayas.`
       : 'El archivo completo de El Guayasense: todo lo que publicaron los medios de la ciudad, con su crédito y el enlace al original.',
     path: query ? `/noticias?q=${encodeURIComponent(query)}` : '/noticias',
     // Una página de resultados no aporta nada a un buscador y compite con las

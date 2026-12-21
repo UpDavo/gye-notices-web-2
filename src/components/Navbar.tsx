@@ -62,7 +62,7 @@ export function Navbar() {
                 El Guayasense
               </span>
               <span className="block text-[10px] md:text-[11px] uppercase tracking-[0.34em] text-accent mt-2">
-                El diario de Guayaquil
+                El diario del Guayas
               </span>
             </Link>
 

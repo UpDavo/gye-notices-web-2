@@ -34,7 +34,7 @@ export function Footer() {
               El Guayasense
             </p>
             <p className="text-[10px] uppercase tracking-[0.3em] text-accent mt-2 m-0">
-              El diario de Guayaquil
+              El diario del Guayas
             </p>
           </div>
 
